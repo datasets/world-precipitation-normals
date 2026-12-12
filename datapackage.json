@@ -1,7 +1,7 @@
 {
   "name": "world-precipitation-normals",
   "title": "Rainfall Normals for 5,900 Weather Stations Worldwide",
-  "description": "Average monthly and annual rainfall (precipitation) in 1991-2020 at 5,901 weather stations in 139 countries and territories, from the WMO climate normals. Cherrapunjee in India gets 11.2 metres a year; Abu Simbel in Egypt 0.3 mm.",
+  "description": "Average monthly and annual rainfall (precipitation) in 1991-2020 at 5,903 weather stations reported by about 140 countries and territories, from the WMO climate normals. Cherrapunjee in India gets 11.2 metres a year; Abu Simbel in Egypt 0.3 mm.",
   "status": "enriched",
   "version": "2026.12.0",
   "keywords": [
@@ -19,13 +19,13 @@
   "licenses": [
     {
       "name": "CC-BY-4.0",
-      "title": "Creative Commons Attribution 4.0: our licence choice for this package. NOAA NCEI publishes the WMO normals with no use restrictions stated; the values are statistics reported by national weather services. Credit WMO, the national services, and NOAA NCEI.",
+      "title": "Creative Commons Attribution 4.0: our licence choice for our work on this package. NOAA's accession metadata gives public access and asks for a citation; Data.gov lists CC0. Cite WMO Member Nations (2023), NOAA NCEI accession 0253808, https://doi.org/10.25921/800j-vn07.",
       "path": "https://creativecommons.org/licenses/by/4.0/"
     }
   ],
   "sources": [
     {
-      "title": "WMO Climatological Standard Normals for 1991-2020, NOAA NCEI archive accession 0253808 (version 5.5), wmo_normals_9120_PRCP_min24.csv",
+      "title": "WMO Climatological Standard Normals for 1991-2020, NOAA NCEI archive accession 0253808 (version 5.5), wmo_normals_9120_PRCP_min24.csv (DOI 10.25921/800j-vn07)",
       "path": "https://www.ncei.noaa.gov/data/oceans/archive/arc0216/0253808/5.5/data/0-data/data-composite-primary-parameters-min24/"
     },
     {
@@ -135,17 +135,17 @@
           {
             "name": "latitude",
             "type": "number",
-            "description": "Latitude, decimal degrees."
+            "description": "Latitude, decimal degrees. Blank where the source gives an impossible value."
           },
           {
             "name": "longitude",
             "type": "number",
-            "description": "Longitude, decimal degrees."
+            "description": "Longitude, decimal degrees. Blank where the source gives an impossible value."
           },
           {
             "name": "elevation_m",
             "type": "number",
-            "description": "Elevation, metres."
+            "description": "Elevation, metres. Blank where the source gives a placeholder (-9999 or -876.5)."
           },
           {
             "name": "annual_mm",
@@ -219,8 +219,8 @@
   "views": [
     {
       "name": "wettest",
-      "title": "Cherrapunjee in India gets more than 11 metres of rain a year, the most of any station",
-      "description": "Average annual precipitation 1991-2020 at the 15 wettest of 5,782 weather stations with an annual normal, millimetres.",
+      "title": "Cherrapunjee in India gets more than 11 metres of rain a year, the most of any station here",
+      "description": "Average annual precipitation 1991-2020 at the 15 wettest of 5,784 weather stations with an annual normal in this collection, millimetres.",
       "resourceName": "wettest-and-driest",
       "specType": "plot",
       "spec": {

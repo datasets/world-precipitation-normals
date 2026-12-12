@@ -4,19 +4,31 @@ Run: python3 scripts/build.py"""
 import csv
 
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-clean = lambda s: " ".join(s.replace("_", " ").split())
+clean = lambda s: " ".join(s.replace("_", " ").split()).replace(" ,", ",")
 tidy = lambda s: clean(s).title() if clean(s).isupper() else clean(s)  # ALL-CAPS station names to title case
 num = lambda v: "" if v.strip() in ("", "-99.9") else f"{float(v):.1f}"  # -99.9 marks a missing normal
 
-with open("archive/wmo_normals_9120_PRCP_min24.csv", encoding="latin-1", newline="") as f:
+with open("archive/wmo_normals_9120_PRCP_min24.csv", encoding="utf-8", newline="") as f:
     rd = csv.reader(f)
     head = [h.strip() for h in next(rd)]
-    rows = [dict(zip(head, [c.strip() for c in r])) for r in rd if len(r) == len(head)]
+    rows = []
+    for r in rd:
+        if len(r) == len(head) + 1:  # "Hong_Kong, China" and "Macau, China" carry an unquoted comma
+            r = r[:7] + [r[7] + "," + r[8]] + r[9:]
+        assert len(r) == len(head), r[:10]
+        rows.append(dict(zip(head, [c.strip() for c in r])))
+
+def coord(v, limit):  # a few source coordinates are impossible (e.g. -98.6 latitude): leave them blank
+    return v if v and abs(float(v)) <= limit else ""
+
+def elevation(v):  # -9999 and values below the Dead Sea shore (about -430 m) are placeholders: leave them blank
+    return v if v and float(v) >= -440 else ""
 
 out = []
 for r in rows:
     out.append({"station_id": r["ID"], "wigos_id": r["WIGOS_ID"], "station": tidy(r["Station"]), "country": clean(r["Country"]),
-                "wmo_region": r["Rgn"], "latitude": r["Latitude"], "longitude": r["Longitude"], "elevation_m": r["Elevation"],
+                "wmo_region": r["Rgn"], "latitude": coord(r["Latitude"], 90), "longitude": coord(r["Longitude"], 180),
+                "elevation_m": elevation(r["Elevation"]),
                 "annual_mm": num(r["Annual"]), **{f"{m.lower()}_mm": num(r[m]) for m in MONTHS}})
 out.sort(key=lambda r: (r["country"], r["station"], r["station_id"]))
 with open("data/stations.csv", "w", encoding="utf-8", newline="") as f:
