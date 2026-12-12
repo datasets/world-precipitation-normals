@@ -1,0 +1,258 @@
+{
+  "name": "world-precipitation-normals",
+  "title": "Rainfall Normals for 5,900 Weather Stations Worldwide",
+  "description": "Average monthly and annual rainfall (precipitation) in 1991-2020 at 5,901 weather stations in 139 countries and territories, from the WMO climate normals. Cherrapunjee in India gets 11.2 metres a year; Abu Simbel in Egypt 0.3 mm.",
+  "status": "enriched",
+  "version": "2026.12.0",
+  "keywords": [
+    "wettest places in the world",
+    "rainfall by city",
+    "average annual rainfall",
+    "precipitation normals 1991-2020",
+    "WMO climate normals",
+    "driest places on earth",
+    "Cherrapunji rainfall",
+    "monthly rainfall averages",
+    "weather station climate data",
+    "rainiest cities"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0: our licence choice for this package. NOAA NCEI publishes the WMO normals with no use restrictions stated; the values are statistics reported by national weather services. Credit WMO, the national services, and NOAA NCEI.",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "WMO Climatological Standard Normals for 1991-2020, NOAA NCEI archive accession 0253808 (version 5.5), wmo_normals_9120_PRCP_min24.csv",
+      "path": "https://www.ncei.noaa.gov/data/oceans/archive/arc0216/0253808/5.5/data/0-data/data-composite-primary-parameters-min24/"
+    },
+    {
+      "title": "NOAA NCEI, WMO Climate Normals",
+      "path": "https://www.ncei.noaa.gov/products/wmo-climate-normals"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-12"
+  },
+  "resources": [
+    {
+      "name": "wettest-and-driest",
+      "path": "data/wettest-and-driest.csv",
+      "title": "The 25 wettest and 25 driest stations by annual rainfall",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "rank_group",
+          "rank"
+        ],
+        "fields": [
+          {
+            "name": "rank_group",
+            "type": "string",
+            "description": "wettest or driest.",
+            "constraints": {
+              "enum": [
+                "wettest",
+                "driest"
+              ]
+            }
+          },
+          {
+            "name": "rank",
+            "type": "integer",
+            "description": "Rank within the group (1 = wettest or driest)."
+          },
+          {
+            "name": "station",
+            "type": "string",
+            "description": "Station name."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or territory whose weather service reported the station."
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "description": "Station and country, for charts."
+          },
+          {
+            "name": "annual_mm",
+            "type": "number",
+            "description": "Average annual precipitation 1991-2020, millimetres."
+          },
+          {
+            "name": "station_id",
+            "type": "string",
+            "description": "Station identifier, as in stations."
+          }
+        ]
+      }
+    },
+    {
+      "name": "stations",
+      "path": "data/stations.csv",
+      "title": "Monthly and annual precipitation normals by station, 1991-2020",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country",
+          "station_id",
+          "station"
+        ],
+        "fields": [
+          {
+            "name": "station_id",
+            "type": "string",
+            "description": "8-digit station identifier (for stations with a WMO number, 000 followed by it). Not unique across countries."
+          },
+          {
+            "name": "wigos_id",
+            "type": "string",
+            "description": "WMO Integrated Global Observing System identifier, as reported."
+          },
+          {
+            "name": "station",
+            "type": "string",
+            "description": "Station name as reported (underscores replaced by spaces; all-capital names in title case)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or territory whose weather service reported the station, as WMO lists it (e.g. Russian Federation (In Asia))."
+          },
+          {
+            "name": "wmo_region",
+            "type": "integer",
+            "description": "WMO region 1-6 (1 Africa, 2 Asia, 3 South America, 4 North and Central America, 5 South-West Pacific, 6 Europe)."
+          },
+          {
+            "name": "latitude",
+            "type": "number",
+            "description": "Latitude, decimal degrees."
+          },
+          {
+            "name": "longitude",
+            "type": "number",
+            "description": "Longitude, decimal degrees."
+          },
+          {
+            "name": "elevation_m",
+            "type": "number",
+            "description": "Elevation, metres."
+          },
+          {
+            "name": "annual_mm",
+            "type": "number",
+            "description": "Average annual precipitation 1991-2020, millimetres. Blank where not reported."
+          },
+          {
+            "name": "jan_mm",
+            "type": "number",
+            "description": "Average Jan precipitation, millimetres. Blank where not reported."
+          },
+          {
+            "name": "feb_mm",
+            "type": "number",
+            "description": "Average Feb precipitation, millimetres. Blank where not reported."
+          },
+          {
+            "name": "mar_mm",
+            "type": "number",
+            "description": "Average Mar precipitation, millimetres. Blank where not reported."
+          },
+          {
+            "name": "apr_mm",
+            "type": "number",
+            "description": "Average Apr precipitation, millimetres. Blank where not reported."
+          },
+          {
+            "name": "may_mm",
+            "type": "number",
+            "description": "Average May precipitation, millimetres. Blank where not reported."
+          },
+          {
+            "name": "jun_mm",
+            "type": "number",
+            "description": "Average Jun precipitation, millimetres. Blank where not reported."
+          },
+          {
+            "name": "jul_mm",
+            "type": "number",
+            "description": "Average Jul precipitation, millimetres. Blank where not reported."
+          },
+          {
+            "name": "aug_mm",
+            "type": "number",
+            "description": "Average Aug precipitation, millimetres. Blank where not reported."
+          },
+          {
+            "name": "sep_mm",
+            "type": "number",
+            "description": "Average Sep precipitation, millimetres. Blank where not reported."
+          },
+          {
+            "name": "oct_mm",
+            "type": "number",
+            "description": "Average Oct precipitation, millimetres. Blank where not reported."
+          },
+          {
+            "name": "nov_mm",
+            "type": "number",
+            "description": "Average Nov precipitation, millimetres. Blank where not reported."
+          },
+          {
+            "name": "dec_mm",
+            "type": "number",
+            "description": "Average Dec precipitation, millimetres. Blank where not reported."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "wettest",
+      "title": "Cherrapunjee in India gets more than 11 metres of rain a year, the most of any station",
+      "description": "Average annual precipitation 1991-2020 at the 15 wettest of 5,782 weather stations with an annual normal, millimetres.",
+      "resourceName": "wettest-and-driest",
+      "specType": "plot",
+      "spec": {
+        "height": 440,
+        "marginLeft": 260,
+        "x": {
+          "grid": true,
+          "label": "Average annual precipitation, 1991-2020 (mm)"
+        },
+        "y": {
+          "label": null
+        },
+        "marks": [
+          {
+            "type": "barX",
+            "x": "annual_mm",
+            "y": "label",
+            "fill": "#1d4ed8",
+            "sort": "annual_mm",
+            "filter": [
+              {
+                "field": "rank_group",
+                "eq": "wettest"
+              },
+              {
+                "field": "rank",
+                "lte": 15
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

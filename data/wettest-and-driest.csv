@@ -1,0 +1,51 @@
+rank_group,rank,station,country,label,annual_mm,station_id
+wettest,1,Cherrapunjee,India,"Cherrapunjee, India",11175.8,00042515
+wettest,2,Aeropuerto El Carano,Colombia,"Aeropuerto El Carano, Colombia",8156.9,11045010
+wettest,3,Samana,Colombia,"Samana, Colombia",7226.3,23055040
+wettest,4,Noanama,Colombia,"Noanama, Colombia",6326.6,54085010
+wettest,5,Mahabaleshwar,India,"Mahabaleshwar, India",5882.6,00043111
+wettest,6,Panamericana,Colombia,"Panamericana, Colombia",5736.8,56015010
+wettest,7,Yay,Myanmar,"Yay, Myanmar",5518.1,00048107
+wettest,8,StasiunKlimatologiPadangPariam,Indonesia,"StasiunKlimatologiPadangPariam, Indonesia",5512.4,00096167
+wettest,9,Dawei,Myanmar,"Dawei, Myanmar",5485.7,00048108
+wettest,10,Thandwe,Myanmar,"Thandwe, Myanmar",5383.7,00048080
+wettest,11,San Francisco,Colombia,"San Francisco, Colombia",5381.2,23085140
+wettest,12,Thaton,Myanmar,"Thaton, Myanmar",5276.0,00048098
+wettest,13,Kyaukphyu,Myanmar,"Kyaukphyu, Myanmar",5052.4,00048071
+wettest,14,Tunebia,Colombia,"Tunebia, Colombia",5005.2,37035010
+wettest,15,Kosrae,United States,"Kosrae, United States",4990.6,00091356
+wettest,16,Mawlamyine,Myanmar,"Mawlamyine, Myanmar",4979.2,00048103
+wettest,17,Trad,Thailand,"Trad, Thailand",4926.5,00048501
+wettest,18,MonasavuHydroDam,Fiji,"MonasavuHydroDam, Fiji",4924.0,99999999
+wettest,19,Gwa,Myanmar,"Gwa, Myanmar",4771.2,00048085
+wettest,20,Santa Isabel,Colombia,"Santa Isabel, Colombia",4770.4,26255020
+wettest,21,HinatuanSurigaoDelSur,Philippines,"HinatuanSurigaoDelSur, Philippines",4755.0,00098755
+wettest,22,Sittwe,Myanmar,"Sittwe, Myanmar",4750.4,00048062
+wettest,23,Pohnpei Wso,United States,"Pohnpei Wso, United States",4669.1,00091348
+wettest,24,San Carlos,Colombia,"San Carlos, Colombia",4659.8,23085220
+wettest,25,Alejandria,Colombia,"Alejandria, Colombia",4639.1,23085030
+driest,1,AbuSimbel,Egypt,"AbuSimbel, Egypt",0.3,00062419
+driest,2,WadiHalfa,Sudan,"WadiHalfa, Sudan",0.6,00062600
+driest,3,Diegoaracenaaeropuertoiquique,Chile,"Diegoaracenaaeropuertoiquique, Chile",0.9,00085418
+driest,4,Asswan,Egypt,"Asswan, Egypt",2.0,00062414
+driest,5,Chacallutaaeropuertoarica,Chile,"Chacallutaaeropuertoarica, Chile",2.2,00085406
+driest,6,Minya,Egypt,"Minya, Egypt",2.8,00062387
+driest,7,PampaBlanca,Peru,"PampaBlanca, Peru",3.8,00062001
+driest,8,Cerromorenoaeropuertoantofagas,Chile,"Cerromorenoaeropuertoantofagas, Chile",4.5,00085442
+driest,9,Nana,Peru,"Nana, Peru",5.5,00074501
+driest,10,Aplao,Peru,"Aplao, Peru",6.4,00085001
+driest,11,Alcantarilla,Peru,"Alcantarilla, Peru",6.8,00080001
+driest,12,Elloacalamaad,Chile,"Elloacalamaad, Chile",6.8,00085432
+driest,13,PuntaAtico,Peru,"PuntaAtico, Peru",6.9,00082201
+driest,14,HurghadaAP,Egypt,"HurghadaAP, Egypt",7.9,00062463
+driest,15,Luxor,Egypt,"Luxor, Egypt",8.3,00062405
+driest,16,BuenaVista,Peru,"BuenaVista, Peru",8.6,00022504
+driest,17,Jalo,Libya,"Jalo, Libya",9.2,00062161
+driest,18,PuntaColes,Peru,"PuntaColes, Peru",10.1,00054201
+driest,19,SharmElSheikhAP,Egypt,"SharmElSheikhAP, Egypt",10.1,00062460
+driest,20,SanCamilo,Peru,"SanCamilo, Peru",10.6,00022003
+driest,21,Ghat,Libya,"Ghat, Libya",10.7,00062212
+driest,22,Dongola,Sudan,"Dongola, Sudan",11.5,00062650
+driest,23,AbuHamad,Sudan,"AbuHamad, Sudan",12.7,00062640
+driest,24,Bilma,Niger,"Bilma, Niger",13.4,00061017
+driest,25,InSalah,Algeria,"InSalah, Algeria",14.0,00060630
