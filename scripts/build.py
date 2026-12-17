@@ -36,12 +36,16 @@ with open("data/stations.csv", "w", encoding="utf-8", newline="") as f:
     w.writeheader()
     w.writerows(out)
 
+# Chart labels name where the station is; "country" stays the reporting service, as WMO labels it
+PLACE = {("Kosrae", "United States"): "Micronesia", ("Pohnpei Wso", "United States"): "Micronesia"}
+label = lambda r: f"{r['station']}, {PLACE.get((r['station'], r['country']), r['country'])}"
+
 ranked = sorted((r for r in out if r["annual_mm"]), key=lambda r: -float(r["annual_mm"]))
 with open("data/wettest-and-driest.csv", "w", encoding="utf-8", newline="") as f:
     w = csv.writer(f, lineterminator="\n")
     w.writerow(["rank_group", "rank", "station", "country", "label", "annual_mm", "station_id"])
     for i, r in enumerate(ranked[:25], 1):
-        w.writerow(["wettest", i, r["station"], r["country"], f"{r['station']}, {r['country']}", r["annual_mm"], r["station_id"]])
+        w.writerow(["wettest", i, r["station"], r["country"], label(r), r["annual_mm"], r["station_id"]])
     for i, r in enumerate(reversed(ranked[-25:]), 1):
-        w.writerow(["driest", i, r["station"], r["country"], f"{r['station']}, {r['country']}", r["annual_mm"], r["station_id"]])
+        w.writerow(["driest", i, r["station"], r["country"], label(r), r["annual_mm"], r["station_id"]])
 print(len(out), "stations;", len(ranked), "with an annual normal")

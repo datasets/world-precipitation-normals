@@ -79,7 +79,7 @@
           {
             "name": "label",
             "type": "string",
-            "description": "Station and country, for charts."
+            "description": "Station and the country it is in, for charts (Kosrae and Pohnpei: Micronesia, though reported by the United States)."
           },
           {
             "name": "annual_mm",
